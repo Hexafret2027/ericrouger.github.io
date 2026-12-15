@@ -1,6 +1,3 @@
-
-@Hexafret2027 ➜ /workspaces/ericrouger.github.io (main) $ 
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -8,249 +5,190 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Astreinte Traction Rhône Alpes</title>
 <style>
-:root{font-family:Arial,sans-serif;color:#172b42;background:#f1f5f9}
 *{box-sizing:border-box}
-body{margin:0}
-header{background:#102c48;color:white;padding:24px}
-header h1{margin:0 0 8px;font-size:clamp(24px,4vw,36px)}
-header p{margin:0;color:#d4e2ef}
-nav{display:flex;flex-wrap:wrap;gap:8px;background:#183b5d;padding:12px}
-button,.btn{border:0;border-radius:7px;padding:11px 15px;cursor:pointer;font:inherit}
-nav button{background:transparent;color:white}
-nav button.active,nav button:hover{background:#2874a6}
-main{max-width:1100px;margin:auto;padding:24px 16px}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f5f9;color:#203247}
+header{background:#103c64;color:white;text-align:center;padding:35px 15px}
+header h1{margin:0;font-size:clamp(24px,5vw,38px)}
+header p{color:#dce9f5}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;background:#092c4c;padding:15px}
+nav button{background:#176aa5;color:white;border:0;padding:13px 25px;border-radius:8px;cursor:pointer;font-size:16px}
+nav button:hover,nav button.active{background:#3097d5}
+main{max-width:1000px;margin:auto;padding:25px 15px}
 section{display:none}
 section.active{display:block}
-.card{background:white;border-radius:12px;padding:22px;margin:16px 0;box-shadow:0 2px 10px #102c4812}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.stat{background:#e9f3fa;padding:20px;border-radius:10px}
-.stat strong{display:block;font-size:27px;color:#12659b}
-h2{color:#123b60}
-label{display:block;margin:12px 0 5px;font-weight:bold}
-input,select,textarea{width:100%;padding:11px;border:1px solid #bdcad6;border-radius:7px;font:inherit}
-textarea{min-height:80px}
-.primary{background:#12659b;color:white;margin-top:14px}
-.danger{background:#fff0ee;color:#a52c22}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:11px;border-bottom:1px solid #e2e8f0}
-th{background:#e9f3fa}
-.table-wrap{overflow-x:auto}
-.empty{color:#617386}
-footer{text-align:center;color:#617386;padding:25px}
-a{color:#12659b}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f2b84b;outline-offset:2px}
-@media(max-width:500px){header{padding:18px}main{padding:12px}th,td{padding:8px}}
+.card{background:white;border-radius:12px;padding:25px;margin:20px 0;box-shadow:0 3px 12px #00000012}
+h2{color:#103c64}
+.btn{display:inline-block;background:#0078d4;color:white;text-decoration:none;padding:15px 22px;border-radius:8px;margin-top:12px}
+.btn:hover{background:#005a9e}
+input{display:block;width:100%;padding:12px;margin:10px 0;border:1px solid #bdcad6;border-radius:7px;font:inherit}
+button.action{background:#0078d4;color:white;border:0;border-radius:7px;padding:12px 18px;cursor:pointer}
+button.delete{background:#fce8e6;color:#a32318;border:0;border-radius:6px;padding:8px;cursor:pointer}
+.item{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;padding:13px 0;border-bottom:1px solid #e2e8f0}
+.item a{color:#006bb6;overflow-wrap:anywhere}
+.note{font-size:14px;color:#627386}
+footer{text-align:center;padding:25px;color:#637487}
 </style>
 </head>
 <body>
 <header>
 <h1>Astreinte Traction Rhône Alpes</h1>
-<p>Portail de consultation et de suivi des astreintes</p>
+<p>Portail d'information et d'accès aux ressources</p>
 </header>
-<nav aria-label="Navigation principale">
-<button type="button" class="active" data-page="accueil">Accueil</button>
-<button type="button" data-page="planning">Planning</button>
-<button type="button" data-page="agents">Agents</button>
-<button type="button" data-page="contacts">Contacts</button>
-<button type="button" data-page="documents">Documents</button>
+<nav>
+<button class="active" data-page="planning">Planning</button>
+<button data-page="documents">Documents</button>
+<button data-page="contacts">Contacts</button>
 </nav>
 <main>
-<section id="accueil" class="active">
-<h2>Bienvenue sur votre espace astreinte</h2>
+<section id="planning" class="active">
+<h2>Planning des astreintes</h2>
 <div class="card">
-<p>Bienvenue sur le portail Astreinte Traction Rhône Alpes.</p>
-<p>Retrouvez votre planning, les agents enregistrés, les contacts et les documents utiles.</p>
-<p><strong>Attention :</strong> ce site est une maquette de gestion locale. Il ne remplace pas les outils officiels de programmation ou de sécurité ferroviaire.</p>
+<h3>Accès au planning Power Apps</h3>
+<p>Consultez le planning des astreintes directement dans l'application Power Apps.</p>
+<a class="btn" id="powerapps" href="#" target="_blank" rel="noopener noreferrer">Ouvrir le planning</a>
+<p id="powerappsInfo" class="note"></p>
 </div>
-<div class="grid">
-<div class="stat"><strong id="nbAgents">0</strong>Agents enregistrés</div>
-<div class="stat"><strong id="nbAstreintes">0</strong>Astreintes planifiées</div>
-<div class="stat"><strong id="nbContacts">0</strong>Contacts enregistrés</div>
-</div>
-</section>
-<section id="planning">
-  <h2>Planning des astreintes</h2>
-
-  <div class="card">
-    <h3>Planning Traction Rhône Alpes</h3>
-
-    <p>
-      Consultez le planning des astreintes
-      directement dans l'application Power Apps.
-    </p>
-
-    <a
-      href="https://apps.powerapps.com/play/e/a37e9f0b-d8d8-ee81-89f2-420a023147fa/a/d6502c6d-372a-414f-a0da-5229ddd26827?tenantId=4a7c8238-5799-4b16-9fc6-9ad8fce5a7d9&amp;hint=c367ecd8-9c15-4ca6-a4b9-57a148065cd4&amp;sourcetime=1759992394939&amp;source=portal&amp;hidenavbar=true#"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="btn"
-      style="display:inline-block;
-             background:#0078D4;
-             color:white;
-             padding:15px 25px;
-             text-decoration:none;
-             border-radius:8px;
-             font-weight:bold;">
-
-      Ouvrir le planning Power Apps
-    </a>
-  </div>
-</section>
-
-<section id="agents">
-<h2>Gestion des agents</h2>
-<div class="card">
-<form id="formAgents">
-<label for="nomAgent">Nom et prénom</label>
-<input id="nomAgent" maxlength="100" required>
-<label for="fonction">Fonction</label>
-<input id="fonction" maxlength="100" placeholder="Exemple : Agent traction">
-<button class="primary" type="submit">Ajouter l'agent</button>
-</form>
-</div>
-<div class="card"><h3>Liste des agents</h3><div id="listeAgents"></div></div>
-</section>
-
-<section id="contacts">
-<h2>Contacts utiles</h2>
-<div class="card">
-<form id="formContacts">
-<label for="nomContact">Nom ou service</label>
-<input id="nomContact" maxlength="100" required>
-<label for="infoContact">Coordonnée ou information</label>
-<input id="infoContact" maxlength="160" required>
-<button class="primary" type="submit">Ajouter le contact</button>
-</form>
-</div>
-<div class="card"><h3>Répertoire</h3><div id="listeContacts"></div></div>
 </section>
 
 <section id="documents">
-<h2>Documents</h2>
+<h2>Documents utiles</h2>
 <div class="card">
-<p>Ajoutez ici des liens vers des documents publics ou autorisés à être partagés.</p>
+<p>Retrouvez les documents et procédures utiles à l'astreinte.</p>
+<div id="listeDocuments"></div>
+</div>
+<div class="card">
+<h3>Ajouter un document</h3>
 <form id="formDocuments">
-<label for="titreDocument">Titre du document</label>
-<input id="titreDocument" maxlength="100" required>
-<label for="urlDocument">Adresse du document (HTTPS)</label>
-<input id="urlDocument" type="url" placeholder="https://..." required>
-<button class="primary" type="submit">Ajouter le lien</button>
+<label for="titreDoc">Nom du document</label>
+<input id="titreDoc" placeholder="Exemple : Consignes d'astreinte" maxlength="100" required>
+<label for="lienDoc">Lien HTTPS</label>
+<input id="lienDoc" type="url" placeholder="https://..." required>
+<button class="action" type="submit">Ajouter</button>
 </form>
 </div>
-<div class="card"><h3>Liens enregistrés</h3><div id="listeDocuments"></div></div>
+</section>
+
+<section id="contacts">
+<h2>Contacts d'astreinte</h2>
+<div class="card">
+<p>Répertoire des contacts utiles.</p>
+<div id="listeContacts"></div>
+</div>
+<div class="card">
+<h3>Ajouter un contact</h3>
+<form id="formContacts">
+<label for="nom">Nom ou service</label>
+<input id="nom" placeholder="Nom du contact" maxlength="100" required>
+<label for="telephone">Téléphone ou information</label>
+<input id="telephone" placeholder="Coordonnées" maxlength="150" required>
+<button class="action" type="submit">Ajouter</button>
+</form>
+</div>
 </section>
 </main>
-<footer>© Astreinte Traction Rhône Alpes - Site de démonstration</footer>
+<footer>© Astreinte Traction Rhône Alpes</footer>
 <script>
 (function(){
 "use strict";
-const prefix="atra-v1-";
-function load(key){
+
+// REMPLACER L'ADRESSE CI-DESSOUS PAR LE LIEN DE TON POWER APPS
+const POWER_APPS_URL = "";
+
+const prefix="atra-site-";
+function charger(cle){
 try{
-const value=JSON.parse(localStorage.getItem(prefix+key));
-return Array.isArray(value)?value:[];
+const valeur=JSON.parse(localStorage.getItem(prefix+cle));
+return Array.isArray(valeur)?valeur:[];
 }catch{return [];}
 }
-const data={
-agents:load("agents"),
-planning:load("planning"),
-contacts:load("contacts"),
-documents:load("documents")
-};
-function save(key){localStorage.setItem(prefix+key,JSON.stringify(data[key]));}
-function element(tag,text){
+const documents=charger("documents");
+const contacts=charger("contacts");
+function sauvegarder(cle,liste){
+localStorage.setItem(prefix+cle,JSON.stringify(liste));
+}
+function texte(tag,valeur){
 const e=document.createElement(tag);
-if(text!==undefined)e.textContent=text;
+e.textContent=valeur;
 return e;
 }
-function button(label,fn){
-const b=element("button",label);
-b.type="button";b.className="danger";b.addEventListener("click",fn);
-return b;
+function afficher(liste,id,cle,contenu){
+const zone=document.getElementById(id);
+zone.replaceChildren();
+if(!liste.length){
+zone.append(texte("p","Aucun élément enregistré."));
+return;
 }
-function remove(key,index){
-data[key].splice(index,1);save(key);render();
-}
-function list(id,key,describe){
-const root=document.getElementById(id);root.replaceChildren();
-if(!data[key].length){root.append(element("p","Aucune donnée enregistrée."));return;}
-data[key].forEach((item,i)=>{
-const row=element("div");row.style.cssText="padding:12px 0;border-bottom:1px solid #e2e8f0;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap";
-row.append(describe(item),button("Supprimer",()=>remove(key,i)));
-root.append(row);
+liste.forEach((objet,index)=>{
+const ligne=document.createElement("div");
+ligne.className="item";
+ligne.append(contenu(objet));
+const supprimer=texte("button","Supprimer");
+supprimer.type="button";
+supprimer.className="delete";
+supprimer.addEventListener("click",()=>{
+liste.splice(index,1);
+sauvegarder(cle,liste);
+actualiser();
+});
+ligne.append(supprimer);
+zone.append(ligne);
 });
 }
-function render(){
-document.getElementById("nbAgents").textContent=data.agents.length;
-document.getElementById("nbAstreintes").textContent=data.planning.length;
-document.getElementById("nbContacts").textContent=data.contacts.length;
-const select=document.getElementById("agentPlanning");
-const selected=select.value;select.replaceChildren();
-const placeholder=element("option","Choisir un agent");placeholder.value="";
-select.append(placeholder);
-data.agents.forEach(a=>{
-const opt=element("option",a.nom);opt.value=a.nom;select.append(opt);
+function actualiser(){
+afficher(documents,"listeDocuments","documents",d=>{
+const a=texte("a",d.titre);
+a.href=d.url;
+a.target="_blank";
+a.rel="noopener noreferrer";
+return a;
 });
-select.value=data.agents.some(a=>a.nom===selected)?selected:"";
-const tbody=document.getElementById("listePlanning");tbody.replaceChildren();
-if(!data.planning.length){
-const tr=element("tr"),td=element("td","Aucune astreinte enregistrée.");
-td.colSpan=4;tr.append(td);tbody.append(tr);
-}
-data.planning.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(p=>{
-const tr=element("tr");
-[p.date,p.agent,p.horaire].forEach(v=>tr.append(element("td",v)));
-const td=element("td");
-td.append(button("Supprimer",()=>remove("planning",data.planning.indexOf(p))));
-tr.append(td);tbody.append(tr);
-});
-list("listeAgents","agents",a=>element("span",a.nom+(a.fonction?" - "+a.fonction:"")));
-list("listeContacts","contacts",c=>element("span",c.nom+" : "+c.info));
-list("listeDocuments","documents",d=>{
-const a=element("a",d.titre);a.href=d.url;a.target="_blank";a.rel="noopener noreferrer";return a;
-});
+afficher(contacts,"listeContacts","contacts",c=>
+texte("span",c.nom+" : "+c.telephone));
 }
 document.querySelectorAll("nav button").forEach(b=>{
 b.addEventListener("click",()=>{
 document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));
-document.querySelectorAll("main section").forEach(s=>s.classList.toggle("active",s.id===b.dataset.page));
+document.querySelectorAll("section").forEach(s=>s.classList.toggle("active",s.id===b.dataset.page));
 });
 });
-document.getElementById("formAgents").addEventListener("submit",e=>{
+const lien=document.getElementById("powerapps");
+const info=document.getElementById("powerappsInfo");
+try{
+const url=new URL(POWER_APPS_URL);
+if(url.protocol!=="https:")throw Error("Adresse incorrecte");
+lien.href=url.href;
+}elseImpossible();
+}catch{
+lien.removeAttribute("href");
+lien.style.opacity=".5";
+lien.style.pointerEvents="none";
+info.textContent="Le lien Power Apps doit encore être renseigné dans le code.";
+}
+function elseImpossible(){}
+document.getElementById("formDocuments").addEventListener("submit",e=>{
 e.preventDefault();
-const nom=document.getElementById("nomAgent").value.trim();
-const fonction=document.getElementById("fonction").value.trim();
-if(!nom)return;
-if(data.agents.some(a=>a.nom.toLowerCase()===nom.toLowerCase())){alert("Cet agent existe déjà.");return;}
-data.agents.push({nom,fonction});save("agents");e.target.reset();render();
-});
-document.getElementById("formPlanning").addEventListener("submit",e=>{
-e.preventDefault();
-const date=document.getElementById("date").value;
-const agent=document.getElementById("agentPlanning").value;
-const horaire=document.getElementById("horaire").value.trim();
-if(!date||!agent||!horaire)return;
-data.planning.push({date,agent,horaire});save("planning");e.target.reset();render();
+const titre=document.getElementById("titreDoc").value.trim();
+const lien=document.getElementById("lienDoc").value.trim();
+try{
+const url=new URL(lien);
+if(url.protocol!=="https:"||!titre)throw Error("Invalide");
+documents.push({titre,url:url.href});
+sauvegarder("documents",documents);
+e.target.reset();
+actualiser();
+}catch{alert("Veuillez saisir un nom et une adresse HTTPS valide.");}
 });
 document.getElementById("formContacts").addEventListener("submit",e=>{
 e.preventDefault();
-const nom=document.getElementById("nomContact").value.trim();
-const info=document.getElementById("infoContact").value.trim();
-if(!nom||!info)return;
-data.contacts.push({nom,info});save("contacts");e.target.reset();render();
+const nom=document.getElementById("nom").value.trim();
+const telephone=document.getElementById("telephone").value.trim();
+if(!nom||!telephone)return;
+contacts.push({nom,telephone});
+sauvegarder("contacts",contacts);
+e.target.reset();
+actualiser();
 });
-document.getElementById("formDocuments").addEventListener("submit",e=>{
-e.preventDefault();
-const titre=document.getElementById("titreDocument").value.trim();
-const url=document.getElementById("urlDocument").value.trim();
-try{
-const parsed=new URL(url);
-if(parsed.protocol!=="https:")throw Error("HTTPS requis");
-if(!titre)return;
-data.documents.push({titre,url:parsed.href});save("documents");e.target.reset();render();
-}catch{alert("Saisis une adresse HTTPS valide.");}
-});
-render();
+actualiser();
 })();
 </script>
 </body>
