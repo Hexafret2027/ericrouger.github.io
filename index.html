@@ -1,0 +1,252 @@
+
+@Hexafret2027 ➜ /workspaces/ericrouger.github.io (main) $ 
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astreinte Traction Rhône Alpes</title>
+<style>
+:root{font-family:Arial,sans-serif;color:#172b42;background:#f1f5f9}
+*{box-sizing:border-box}
+body{margin:0}
+header{background:#102c48;color:white;padding:24px}
+header h1{margin:0 0 8px;font-size:clamp(24px,4vw,36px)}
+header p{margin:0;color:#d4e2ef}
+nav{display:flex;flex-wrap:wrap;gap:8px;background:#183b5d;padding:12px}
+button,.btn{border:0;border-radius:7px;padding:11px 15px;cursor:pointer;font:inherit}
+nav button{background:transparent;color:white}
+nav button.active,nav button:hover{background:#2874a6}
+main{max-width:1100px;margin:auto;padding:24px 16px}
+section{display:none}
+section.active{display:block}
+.card{background:white;border-radius:12px;padding:22px;margin:16px 0;box-shadow:0 2px 10px #102c4812}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.stat{background:#e9f3fa;padding:20px;border-radius:10px}
+.stat strong{display:block;font-size:27px;color:#12659b}
+h2{color:#123b60}
+label{display:block;margin:12px 0 5px;font-weight:bold}
+input,select,textarea{width:100%;padding:11px;border:1px solid #bdcad6;border-radius:7px;font:inherit}
+textarea{min-height:80px}
+.primary{background:#12659b;color:white;margin-top:14px}
+.danger{background:#fff0ee;color:#a52c22}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:11px;border-bottom:1px solid #e2e8f0}
+th{background:#e9f3fa}
+.table-wrap{overflow-x:auto}
+.empty{color:#617386}
+footer{text-align:center;color:#617386;padding:25px}
+a{color:#12659b}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f2b84b;outline-offset:2px}
+@media(max-width:500px){header{padding:18px}main{padding:12px}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Astreinte Traction Rhône Alpes</h1>
+<p>Portail de consultation et de suivi des astreintes</p>
+</header>
+<nav aria-label="Navigation principale">
+<button type="button" class="active" data-page="accueil">Accueil</button>
+<button type="button" data-page="planning">Planning</button>
+<button type="button" data-page="agents">Agents</button>
+<button type="button" data-page="contacts">Contacts</button>
+<button type="button" data-page="documents">Documents</button>
+</nav>
+<main>
+<section id="accueil" class="active">
+<h2>Bienvenue sur votre espace astreinte</h2>
+<div class="card">
+<p>Bienvenue sur le portail Astreinte Traction Rhône Alpes.</p>
+<p>Retrouvez votre planning, les agents enregistrés, les contacts et les documents utiles.</p>
+<p><strong>Attention :</strong> ce site est une maquette de gestion locale. Il ne remplace pas les outils officiels de programmation ou de sécurité ferroviaire.</p>
+</div>
+<div class="grid">
+<div class="stat"><strong id="nbAgents">0</strong>Agents enregistrés</div>
+<div class="stat"><strong id="nbAstreintes">0</strong>Astreintes planifiées</div>
+<div class="stat"><strong id="nbContacts">0</strong>Contacts enregistrés</div>
+</div>
+</section>
+
+<section id="planning">
+<h2>Planning des astreintes</h2>
+<div class="card">
+<h3>Ajouter une astreinte</h3>
+<form id="formPlanning">
+<label for="date">Date</label>
+<input id="date" type="date" required>
+<label for="agentPlanning">Agent</label>
+<select id="agentPlanning" required></select>
+<label for="horaire">Plage horaire</label>
+<input id="horaire" placeholder="Exemple : 08h00 - 20h00" maxlength="80" required>
+<button class="primary" type="submit">Ajouter au planning</button>
+</form>
+</div>
+<div class="card">
+<h3>Astreintes enregistrées</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Date</th><th>Agent</th><th>Horaire</th><th>Action</th></tr></thead>
+<tbody id="listePlanning"></tbody>
+</table></div>
+</div>
+</section>
+
+<section id="agents">
+<h2>Gestion des agents</h2>
+<div class="card">
+<form id="formAgents">
+<label for="nomAgent">Nom et prénom</label>
+<input id="nomAgent" maxlength="100" required>
+<label for="fonction">Fonction</label>
+<input id="fonction" maxlength="100" placeholder="Exemple : Agent traction">
+<button class="primary" type="submit">Ajouter l'agent</button>
+</form>
+</div>
+<div class="card"><h3>Liste des agents</h3><div id="listeAgents"></div></div>
+</section>
+
+<section id="contacts">
+<h2>Contacts utiles</h2>
+<div class="card">
+<form id="formContacts">
+<label for="nomContact">Nom ou service</label>
+<input id="nomContact" maxlength="100" required>
+<label for="infoContact">Coordonnée ou information</label>
+<input id="infoContact" maxlength="160" required>
+<button class="primary" type="submit">Ajouter le contact</button>
+</form>
+</div>
+<div class="card"><h3>Répertoire</h3><div id="listeContacts"></div></div>
+</section>
+
+<section id="documents">
+<h2>Documents</h2>
+<div class="card">
+<p>Ajoutez ici des liens vers des documents publics ou autorisés à être partagés.</p>
+<form id="formDocuments">
+<label for="titreDocument">Titre du document</label>
+<input id="titreDocument" maxlength="100" required>
+<label for="urlDocument">Adresse du document (HTTPS)</label>
+<input id="urlDocument" type="url" placeholder="https://..." required>
+<button class="primary" type="submit">Ajouter le lien</button>
+</form>
+</div>
+<div class="card"><h3>Liens enregistrés</h3><div id="listeDocuments"></div></div>
+</section>
+</main>
+<footer>© Astreinte Traction Rhône Alpes - Site de démonstration</footer>
+<script>
+(function(){
+"use strict";
+const prefix="atra-v1-";
+function load(key){
+try{
+const value=JSON.parse(localStorage.getItem(prefix+key));
+return Array.isArray(value)?value:[];
+}catch{return [];}
+}
+const data={
+agents:load("agents"),
+planning:load("planning"),
+contacts:load("contacts"),
+documents:load("documents")
+};
+function save(key){localStorage.setItem(prefix+key,JSON.stringify(data[key]));}
+function element(tag,text){
+const e=document.createElement(tag);
+if(text!==undefined)e.textContent=text;
+return e;
+}
+function button(label,fn){
+const b=element("button",label);
+b.type="button";b.className="danger";b.addEventListener("click",fn);
+return b;
+}
+function remove(key,index){
+data[key].splice(index,1);save(key);render();
+}
+function list(id,key,describe){
+const root=document.getElementById(id);root.replaceChildren();
+if(!data[key].length){root.append(element("p","Aucune donnée enregistrée."));return;}
+data[key].forEach((item,i)=>{
+const row=element("div");row.style.cssText="padding:12px 0;border-bottom:1px solid #e2e8f0;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap";
+row.append(describe(item),button("Supprimer",()=>remove(key,i)));
+root.append(row);
+});
+}
+function render(){
+document.getElementById("nbAgents").textContent=data.agents.length;
+document.getElementById("nbAstreintes").textContent=data.planning.length;
+document.getElementById("nbContacts").textContent=data.contacts.length;
+const select=document.getElementById("agentPlanning");
+const selected=select.value;select.replaceChildren();
+const placeholder=element("option","Choisir un agent");placeholder.value="";
+select.append(placeholder);
+data.agents.forEach(a=>{
+const opt=element("option",a.nom);opt.value=a.nom;select.append(opt);
+});
+select.value=data.agents.some(a=>a.nom===selected)?selected:"";
+const tbody=document.getElementById("listePlanning");tbody.replaceChildren();
+if(!data.planning.length){
+const tr=element("tr"),td=element("td","Aucune astreinte enregistrée.");
+td.colSpan=4;tr.append(td);tbody.append(tr);
+}
+data.planning.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(p=>{
+const tr=element("tr");
+[p.date,p.agent,p.horaire].forEach(v=>tr.append(element("td",v)));
+const td=element("td");
+td.append(button("Supprimer",()=>remove("planning",data.planning.indexOf(p))));
+tr.append(td);tbody.append(tr);
+});
+list("listeAgents","agents",a=>element("span",a.nom+(a.fonction?" - "+a.fonction:"")));
+list("listeContacts","contacts",c=>element("span",c.nom+" : "+c.info));
+list("listeDocuments","documents",d=>{
+const a=element("a",d.titre);a.href=d.url;a.target="_blank";a.rel="noopener noreferrer";return a;
+});
+}
+document.querySelectorAll("nav button").forEach(b=>{
+b.addEventListener("click",()=>{
+document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));
+document.querySelectorAll("main section").forEach(s=>s.classList.toggle("active",s.id===b.dataset.page));
+});
+});
+document.getElementById("formAgents").addEventListener("submit",e=>{
+e.preventDefault();
+const nom=document.getElementById("nomAgent").value.trim();
+const fonction=document.getElementById("fonction").value.trim();
+if(!nom)return;
+if(data.agents.some(a=>a.nom.toLowerCase()===nom.toLowerCase())){alert("Cet agent existe déjà.");return;}
+data.agents.push({nom,fonction});save("agents");e.target.reset();render();
+});
+document.getElementById("formPlanning").addEventListener("submit",e=>{
+e.preventDefault();
+const date=document.getElementById("date").value;
+const agent=document.getElementById("agentPlanning").value;
+const horaire=document.getElementById("horaire").value.trim();
+if(!date||!agent||!horaire)return;
+data.planning.push({date,agent,horaire});save("planning");e.target.reset();render();
+});
+document.getElementById("formContacts").addEventListener("submit",e=>{
+e.preventDefault();
+const nom=document.getElementById("nomContact").value.trim();
+const info=document.getElementById("infoContact").value.trim();
+if(!nom||!info)return;
+data.contacts.push({nom,info});save("contacts");e.target.reset();render();
+});
+document.getElementById("formDocuments").addEventListener("submit",e=>{
+e.preventDefault();
+const titre=document.getElementById("titreDocument").value.trim();
+const url=document.getElementById("urlDocument").value.trim();
+try{
+const parsed=new URL(url);
+if(parsed.protocol!=="https:")throw Error("HTTPS requis");
+if(!titre)return;
+data.documents.push({titre,url:parsed.href});save("documents");e.target.reset();render();
+}catch{alert("Saisis une adresse HTTPS valide.");}
+});
+render();
+})();
+</script>
+</body>
+</html>
