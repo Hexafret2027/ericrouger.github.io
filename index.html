@@ -157,14 +157,13 @@ try{
 const url=new URL(POWER_APPS_URL);
 if(url.protocol!=="https:")throw Error("Adresse incorrecte");
 lien.href=url.href;
-}elseImpossible();
-}catch{
-lien.removeAttribute("href");
-lien.style.opacity=".5";
-lien.style.pointerEvents="none";
-info.textContent="Le lien Power Apps doit encore être renseigné dans le code.";
+} catch (erreur) {
+    lien.removeAttribute("href");
+    lien.style.opacity = ".5";
+    lien.style.pointerEvents = "none";
+    info.textContent = "Le lien Power Apps doit encore être renseigné.";
+    console.error(erreur);
 }
-function elseImpossible(){}
 document.getElementById("formDocuments").addEventListener("submit",e=>{
 e.preventDefault();
 const titre=document.getElementById("titreDoc").value.trim();
@@ -188,7 +187,6 @@ sauvegarder("contacts",contacts);
 e.target.reset();
 actualiser();
 });
-actualiser();
 })();
 </script>
 </body>
